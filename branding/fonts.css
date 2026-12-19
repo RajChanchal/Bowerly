@@ -1,0 +1,24 @@
+/* Brand faces. Swap the files in branding/fonts/ (and the family names in
+   src/i18n/languages.json → fontStack / headingFontStack) to rebrand per language.
+   Both cover Arabic script only, so Latin inside Sindhi text (e.g. "Bowerly") stays in Inter.
+   See branding/fonts/NOTICE.md. */
+
+/* AMBILE Ubaid: Sindhi headings. Single weight. */
+@font-face {
+  font-family: "AMBILE Ubaid";
+  src: url("./fonts/AMBILEUbaid.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
+/* MB Lateefi Sans: all other Sindhi text. Single weight; bold is synthesized. */
+@font-face {
+  font-family: "MB Lateefi Sans";
+  src: url("./fonts/MBLateefiSans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}

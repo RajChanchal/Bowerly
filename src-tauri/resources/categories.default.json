@@ -1,0 +1,34 @@
+{
+  "$comment": "Default sort categories. `id` is a stable slug used in prompts, the cache and the database; the folder name shown to users comes from the locale file (categories.names.<id>). Descriptions are ALWAYS English: they go to the AI prompt. method: vision = images via the vision model, text = documents via extracted text, rule = by file type (no AI). Rule categories for AI kinds (images, pdfs, …) are used by 'Sort by file type' (no AI); `screenshots` takes images that look like screenshots in that mode. `sensitive` takes files that look like they hold passwords or keys (by name, type or field labels; never sent to the AI).",
+  "version": 1,
+  "categories": [
+    { "id": "photos", "method": "vision", "description": "A photograph of people, places, animals, food, objects or events taken with a camera." },
+    { "id": "screenshots_useful", "method": "vision", "description": "A screenshot with information worth keeping: receipts, tickets, order confirmations, important chats, codes, notes, documents, maps or instructions." },
+    { "id": "screenshots_junk", "method": "vision", "description": "A screenshot with nothing worth keeping: accidental captures, home screens, app or website interfaces, memes, feeds or games." },
+
+    { "id": "invoices_receipts", "method": "text", "description": "Invoices, receipts, bills, order confirmations, payment slips and quotes." },
+    { "id": "contracts", "method": "text", "description": "Contracts, agreements, leases, terms, offer letters and other legal documents." },
+    { "id": "bank_tax", "method": "text", "description": "Bank statements, tax returns and forms, salary slips, insurance and other personal finance papers." },
+    { "id": "personal_ids", "method": "text", "description": "Identity documents: passports, ID cards, licences, certificates, CVs and résumés." },
+    { "id": "medical", "method": "text", "description": "Medical reports, prescriptions, test results and health records." },
+    { "id": "study_work", "method": "text", "description": "Notes, assignments, research, reports, presentations, spreadsheets and other study or work material." },
+    { "id": "other_documents", "method": "text", "description": "Any other document that fits none of the categories above." },
+
+    { "id": "images", "method": "rule", "kinds": ["image"] },
+    { "id": "screenshots", "method": "rule", "kinds": [] },
+    { "id": "pdfs", "method": "rule", "kinds": ["pdf"] },
+    { "id": "documents", "method": "rule", "kinds": ["document"] },
+    { "id": "spreadsheets", "method": "rule", "kinds": ["spreadsheet"] },
+    { "id": "presentations", "method": "rule", "kinds": ["presentation"] },
+
+    { "id": "videos", "method": "rule", "kinds": ["video"] },
+    { "id": "audio", "method": "rule", "kinds": ["audio"] },
+    { "id": "archives", "method": "rule", "kinds": ["archive"] },
+    { "id": "installers", "method": "rule", "kinds": ["installer"] },
+    { "id": "code", "method": "rule", "kinds": ["code"] },
+    { "id": "fonts", "method": "rule", "kinds": ["font"] },
+    { "id": "other_files", "method": "rule", "kinds": ["other"] },
+
+    { "id": "sensitive", "method": "rule", "kinds": [] }
+  ]
+}

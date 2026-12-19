@@ -1,0 +1,90 @@
+name: Bug report
+description: Something in Bowerly doesn't work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please **leave out private file names and paths** (Bowerly's logs hide them by default).
+        Security problems don't belong here: see [SECURITY.md](https://github.com/ubedthaheem/bowerly/blob/main/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Sort and choose a folder with …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Setup wizard / model download
+        - Sort (analysis, review, moving)
+        - History / undo
+        - Showcase (thumbnails, drag-out, copy)
+        - Settings
+        - Translations / right-to-left layout
+        - Installer / app start-up
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Bowerly version
+      description: Shown on the About page.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows 11
+        - Windows 10
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: OS version
+      placeholder: "macOS 15.2, Windows 11 24H2, …"
+  - type: input
+    id: model
+    attributes:
+      label: AI model
+      description: Settings → AI model. Write "none" if you used Sort by file type.
+      placeholder: "Qwen3-VL 2B"
+  - type: dropdown
+    id: language
+    attributes:
+      label: App language
+      options:
+        - English
+        - Sindhi
+        - Other
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log excerpt
+      description: The relevant lines from the log file (see README → "Where Bowerly keeps its data"). Check them for private names first.
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else

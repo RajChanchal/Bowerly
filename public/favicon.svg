@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Bowerly</title>
+  <!-- PLACEHOLDER LOGO: a geometric bowerbird perched on a branch, holding a blue berry.
+       Replace this file (and icon-source.svg) to rebrand. See README › Branding. -->
+  <style>
+    .bw-ink { fill: #1f1b3a; } .bw-wing { fill: #3b3566; } .bw-branch { stroke: #8a6a4f; }
+    .bw-eye { fill: #b9a8ff; } .bw-blue { fill: #2f6bff; } .bw-beak { fill: #e9b949; }
+    @media (prefers-color-scheme: dark) {
+      .bw-ink { fill: #ece9ff; } .bw-wing { fill: #c7c0f2; } .bw-branch { stroke: #c9a27e; } .bw-eye { fill: #4b3fd1; }
+    }
+  </style>
+  <path class="bw-branch" d="M8 51 H56" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <path class="bw-ink" d="M23 41 L9 50 L15 50 L27 44 Z"/>
+  <path class="bw-ink" d="M21 38 C21 28 29 21 38 21 C46 21 50 27 50 33 C50 41 43 47 34 47 L27 47 C23.5 47 21 43.5 21 38 Z"/>
+  <path class="bw-wing" d="M27 34 C29 29 35 27 41 30 C37 33 34 39 29 43 C26.5 41.5 26 37 27 34 Z"/>
+  <circle class="bw-ink" cx="44" cy="20" r="8"/>
+  <circle class="bw-eye" cx="46.4" cy="18.4" r="1.9"/>
+  <path class="bw-beak" d="M51 17.5 L57.5 20.5 L51 23 Z"/>
+  <circle class="bw-blue" cx="58.5" cy="21" r="3.6"/>
+  <path class="bw-branch" d="M32 47 V51 M38 46 V51" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg>

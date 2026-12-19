@@ -1,0 +1,40 @@
+name: Translation
+description: Add a new language, or fix a translation.
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping people use Bowerly in their own language. [TRANSLATING.md](https://github.com/ubedthaheem/bowerly/blob/main/TRANSLATING.md) explains the files and steps. You don't need to write code: a new language is one JSON file and one registry entry.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options:
+        - Add a new language
+        - Fix or improve an existing translation
+        - Review the Sindhi draft (native speaker)
+        - Right-to-left layout or font problem
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: "Urdu (ur)"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: For a fix, give the current text, the screen it appears on, and the suggested text. For a new language, say how you'd like to work (pull request, or sending the file here).
+    validations:
+      required: true
+  - type: checkboxes
+    id: speaker
+    attributes:
+      label: About you
+      options:
+        - label: I'm a native or fluent speaker of this language.
+        - label: I can open a pull request myself.

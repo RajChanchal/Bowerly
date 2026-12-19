@@ -1,0 +1,10 @@
+{
+  "$comment": "Things bundled in Bowerly that are not npm packages or crates (or whose crate wraps someone else's code). Read by scripts/gen-licenses.mjs. `via` names the package that brings it in. Values are data (names, SPDX ids), never UI text.",
+  "items": [
+    { "name": "llama.cpp", "via": "llama-cpp-sys-2", "license": "MIT", "url": "https://github.com/ggml-org/llama.cpp" },
+    { "name": "SQLite", "via": "rusqlite", "license": "blessing", "url": "https://sqlite.org/copyright.html" },
+    { "name": "Inter", "via": "@fontsource-variable/inter", "license": "OFL-1.1", "url": "https://github.com/rsms/inter" },
+    { "name": "Noto Naskh Arabic", "via": "@fontsource-variable/noto-naskh-arabic", "license": "OFL-1.1", "url": "https://github.com/notofonts/arabic" },
+    { "name": "Lucide", "via": "lucide-react", "license": "ISC", "url": "https://github.com/lucide-icons/lucide" }
+  ]
+}

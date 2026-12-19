@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/noto-naskh-arabic/index.css";
+@import "../../branding/tokens.css";
+@import "../../branding/fonts.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- Theme tokens (shadcn/ui contract) ---------- */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.004 285);
+  --foreground: oklch(0.2 0.02 285);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --secondary: oklch(0.955 0.01 285);
+  --secondary-foreground: oklch(0.25 0.02 285);
+  --muted: oklch(0.955 0.008 285);
+  --muted-foreground: oklch(0.5 0.02 285);
+  --accent: var(--brand-tint);
+  --accent-foreground: oklch(0.28 0.06 285);
+  --destructive: oklch(0.58 0.22 27);
+  --success: oklch(0.6 0.15 155);
+  --warning: oklch(0.75 0.15 75);
+  --border: oklch(0.91 0.01 285);
+  --input: oklch(0.9 0.012 285);
+  --ring: var(--brand);
+  --sidebar: oklch(0.97 0.008 285 / 0.75);
+  --sidebar-foreground: oklch(0.3 0.02 285);
+  --sidebar-border: oklch(0.91 0.01 285);
+  --sidebar-active: oklch(1 0 0);
+  --shadow-color: 270 30% 20%;
+  --font-app: "Inter Variable", "MB Lateefi Sans", "Noto Naskh Arabic Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading-app: var(--font-app);
+}
+
+.dark {
+  --background: oklch(0.17 0.015 285);
+  --foreground: oklch(0.95 0.01 285);
+  --card: oklch(0.21 0.018 285);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.22 0.02 285);
+  --popover-foreground: var(--foreground);
+  --secondary: oklch(0.26 0.02 285);
+  --secondary-foreground: oklch(0.92 0.01 285);
+  --muted: oklch(0.25 0.018 285);
+  --muted-foreground: oklch(0.7 0.02 285);
+  --accent: var(--brand-tint);
+  --accent-foreground: oklch(0.93 0.03 285);
+  --destructive: oklch(0.68 0.2 25);
+  --success: oklch(0.72 0.15 155);
+  --warning: oklch(0.8 0.14 80);
+  --border: oklch(0.3 0.02 285);
+  --input: oklch(0.32 0.02 285);
+  --sidebar: oklch(0.19 0.017 285 / 0.7);
+  --sidebar-foreground: oklch(0.85 0.015 285);
+  --sidebar-border: oklch(0.27 0.02 285);
+  --sidebar-active: oklch(0.26 0.025 285);
+  --shadow-color: 270 40% 2%;
+}
+
+@theme inline {
+  --font-sans: var(--font-app);
+  --font-heading: var(--font-heading-app);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-tint: var(--brand-tint);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 4px 16px -4px hsl(var(--shadow-color) / 0.1);
+  --shadow-lift: 0 2px 4px hsl(var(--shadow-color) / 0.06), 0 16px 40px -12px hsl(var(--shadow-color) / 0.22);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  /* Naskh needs more vertical room and reads small at Latin sizes. */
+  html[dir="rtl"] body { font-size: 1.0625rem; line-height: 1.75; }
+  /* Headings use the language's display face (registry → headingFontStack). */
+  :where(h1, h2, h3, h4, h5, h6, [data-slot="card-title"], [data-slot="dialog-title"], [data-slot="alert-dialog-title"]) {
+    font-family: var(--font-heading-app);
+  }
+  /* Display faces ship one weight: never fake-bold them (keeps Sindhi letter dots crisp). */
+  html[dir="rtl"] :where(h1, h2, h3, h4, h5, h6, [data-slot="card-title"], [data-slot="dialog-title"], [data-slot="alert-dialog-title"]) {
+    font-synthesis-weight: none;
+    line-height: 1.6;
+  }
+  ::selection { background: color-mix(in oklch, var(--brand) 28%, transparent); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  /* Isolate user-provided names (any script) inside the surrounding text direction. */
+  .filename { unicode-bidi: isolate; overflow-wrap: anywhere; }
+}
+
+@layer utilities {
+  .glass {
+    background: color-mix(in oklch, var(--card) 72%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  }
+  /* Mirror direction-bearing icons (arrows, chevrons) in RTL. */
+  .flip-rtl:where([dir="rtl"] *) { transform: scaleX(-1); }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Sweep for the "looking at this file" bar under the current-file preview. */
+@keyframes scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+:root[dir="rtl"] .animate-\[scan_1\.2s_ease-in-out_infinite\] { animation-direction: reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Placeholder logo: follow the app theme, not only the OS ---------- */
+:root:not(.dark) .bowerly-logo .bw-ink { fill: #1f1b3a; }
+:root:not(.dark) .bowerly-logo .bw-wing { fill: #3b3566; }
+:root:not(.dark) .bowerly-logo .bw-eye { fill: #b9a8ff; }
+:root:not(.dark) .bowerly-logo .bw-branch { stroke: #8a6a4f; }
+:root.dark .bowerly-logo .bw-ink { fill: #ece9ff; }
+:root.dark .bowerly-logo .bw-wing { fill: #c7c0f2; }
+:root.dark .bowerly-logo .bw-eye { fill: #4b3fd1; }
+:root.dark .bowerly-logo .bw-branch { stroke: #c9a27e; }

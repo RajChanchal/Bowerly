@@ -1,0 +1,83 @@
+[package]
+name = "bowerly"
+version = "0.1.0"
+description = "Offline, AI-powered file organizer"
+authors = ["Ubaid Thaheem"]
+license = "MIT"
+repository = "https://github.com/ubedthaheem/bowerly"
+edition = "2024"
+rust-version = "1.92"
+
+[lib]
+name = "bowerly_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset", "tray-icon", "image-png"] }
+tauri-plugin-log = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+# Canonical paths without the Windows `\\?\` prefix (model files used in place).
+dunce = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "time", "macros", "rt-multi-thread", "sync"] }
+tokio-util = "0.7"
+futures-util = "0.3"
+# Network is used ONLY by download.rs (user-initiated model download, HF hosts only).
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream", "http2"] }
+sha2 = "0.11"
+hex = "0.4"
+sysinfo = { version = "0.40", default-features = false, features = ["system", "disk"] }
+
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff"] }
+blake3 = { version = "1.8.9", features = ["mmap", "rayon"] }
+zip = { version = "9.10.0", default-features = false, features = ["deflate"] }
+calamine = "0.40.0"
+lopdf = "0.48.0"
+kamadak-exif = "0.6.2"
+base64 = "0.23.1"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+encoding_rs = "0.8"
+unicode-normalization = "0.1"
+unicode-segmentation = "1.12"
+uuid = { version = "1", features = ["v4"] }
+libc = "0.2"
+# Face finding (Showcase → People): small ONNX models, pure-Rust runtime.
+tract-onnx = "0.23"
+# Showcase → "Copy file": real files on the system clipboard (pasteable in Finder/Explorer, chat, mail).
+clipboard-rs = { version = "0.3.6", default-features = false }
+
+# Local inference: llama.cpp in-process (no server, no port). GPU backend per OS,
+# CPU fallback at runtime. `mtmd` = llama.cpp's multimodal (vision) library.
+[target.'cfg(target_os = "macos")'.dependencies]
+llama-cpp-2 = { version = "0.1.161", default-features = false, features = ["mtmd", "common", "metal"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Graphics_Dxgi", "Win32_Foundation", "Win32_Storage_FileSystem"] }
+llama-cpp-2 = { version = "0.1.161", default-features = false, features = ["mtmd", "common", "vulkan"] }
+
+[target.'cfg(not(any(target_os = "macos", windows)))'.dependencies]
+llama-cpp-2 = { version = "0.1.161", default-features = false, features = ["mtmd", "common"] }
+
+# Showcase drag-out: a native, copy-only drag of real files out of the window.
+# Linux would need GTK 0.19 next to Tauri's GTK, so it has Copy file instead.
+[target.'cfg(any(target_os = "macos", windows))'.dependencies]
+drag = "2.2"
+
+[target."cfg(unix)".dependencies]
+xattr = "1.7.0"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true

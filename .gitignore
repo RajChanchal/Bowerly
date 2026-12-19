@@ -1,0 +1,24 @@
+# Dependencies and build output
+node_modules
+dist
+coverage
+.vite
+src-tauri/target
+src-tauri/gen/schemas
+
+# Local files
+*.local
+*.log
+.env
+.env.*
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json
+
+# Never commit AI models or app data
+*.gguf
+*.db
+*.db-shm
+*.db-wal

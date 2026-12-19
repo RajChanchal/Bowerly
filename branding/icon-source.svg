@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- App-icon source (1024², padded squircle). Regenerate icons with `npm run icons`. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f1ff"/>
+      <stop offset="1" stop-color="#dcd5ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)"/>
+  <g transform="translate(127 150) scale(11)">
+    <path d="M8 51 H56" stroke="#8a6a4f" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M23 41 L9 50 L15 50 L27 44 Z" fill="#1f1b3a"/>
+    <path d="M21 38 C21 28 29 21 38 21 C46 21 50 27 50 33 C50 41 43 47 34 47 L27 47 C23.5 47 21 43.5 21 38 Z" fill="#1f1b3a"/>
+    <path d="M27 34 C29 29 35 27 41 30 C37 33 34 39 29 43 C26.5 41.5 26 37 27 34 Z" fill="#3b3566"/>
+    <circle cx="44" cy="20" r="8" fill="#1f1b3a"/>
+    <circle cx="46.4" cy="18.4" r="1.9" fill="#b9a8ff"/>
+    <path d="M51 17.5 L57.5 20.5 L51 23 Z" fill="#e9b949"/>
+    <circle cx="58.5" cy="21" r="3.6" fill="#2f6bff"/>
+    <path d="M32 47 V51 M38 46 V51" stroke="#8a6a4f" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

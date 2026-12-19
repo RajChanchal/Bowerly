@@ -1,0 +1,16 @@
+/* Brand color tokens. Swap these to rebrand; the rest of the theme derives from them.
+   Values are OKLCH so light/dark variants stay perceptually balanced. */
+:root {
+  --brand: oklch(0.55 0.2 268);          /* cobalt / bowerbird blue */
+  --brand-foreground: oklch(0.99 0 0);
+  --brand-ink: oklch(0.24 0.06 285);     /* satin violet-black of the bird */
+  --brand-accent: oklch(0.8 0.13 85);    /* warm beak gold */
+  --brand-tint: oklch(0.96 0.025 285);   /* soft lavender surface */
+}
+.dark {
+  --brand: oklch(0.68 0.17 268);
+  --brand-foreground: oklch(0.16 0.03 285);
+  --brand-ink: oklch(0.93 0.03 285);
+  --brand-accent: oklch(0.82 0.13 85);
+  --brand-tint: oklch(0.26 0.04 285);
+}

@@ -1,0 +1,21 @@
+{
+  "$comment": "Bowerly's identity: the name, bundle ID, publisher and links stay as they are in pull requests, and published forks use their own (see TRADEMARKS.md). The About page credits 'Developed by {publisherFull or publisher}', shows '© {year} {copyrightHolder}' and 'Released under the {license} license.', and links to the source code, issues and translations. Any empty URL is hidden. Contact / Support uses supportUrl, else supportEmail. tagline/shortTagline are the English source of about.tagline/app.tagline in src/locales (kept in step by src/lib/brand.test.ts). i18n.<lang> gives a translated publisher, publisherFull or copyrightHolder. bundleId must equal src-tauri/tauri.conf.json → identifier; changing it moves the app's data folder.",
+  "appName": "Bowerly",
+  "tagline": "Collect, arrange, display, just like a bowerbird.",
+  "shortTagline": "Sort it. Show it. Offline.",
+  "bundleId": "io.github.ubedthaheem.bowerly",
+  "publisher": "Ubaid Thaheem",
+  "copyrightHolder": "Ubaid Thaheem",
+  "license": "MIT",
+  "repoUrl": "https://github.com/ubedthaheem/bowerly",
+  "issuesUrl": "https://github.com/ubedthaheem/bowerly/issues",
+  "translateUrl": "https://github.com/ubedthaheem/bowerly/blob/main/TRANSLATING.md",
+  "supportUrl": "",
+  "supportEmail": "",
+  "i18n": {
+    "sd": {
+      "publisher": "عبيد ٿهيم",
+      "copyrightHolder": "عبيد ٿهيم"
+    }
+  }
+}

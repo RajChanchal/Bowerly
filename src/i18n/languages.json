@@ -1,0 +1,26 @@
+{
+  "$comment": "Languages registry. To add a language: drop src/locales/<code>.json and add one entry here. See TRANSLATING.md.",
+  "fallback": "en",
+  "languages": [
+    {
+      "code": "en",
+      "englishName": "English",
+      "nativeName": "English",
+      "dir": "ltr",
+      "intlLocale": "en",
+      "fontStack": "\"Inter Variable\", \"MB Lateefi Sans\", \"Noto Naskh Arabic Variable\", ui-sans-serif, system-ui, sans-serif",
+      "headingFontStack": "\"Inter Variable\", \"MB Lateefi Sans\", \"Noto Naskh Arabic Variable\", ui-sans-serif, system-ui, sans-serif",
+      "reviewStatus": "complete"
+    },
+    {
+      "code": "sd",
+      "englishName": "Sindhi",
+      "nativeName": "سنڌي",
+      "dir": "rtl",
+      "intlLocale": "sd-Arab-PK-u-nu-latn",
+      "fontStack": "\"Inter Variable\", \"MB Lateefi Sans\", \"Noto Naskh Arabic Variable\", ui-sans-serif, system-ui, sans-serif",
+      "headingFontStack": "\"Inter Variable\", \"AMBILE Ubaid\", \"MB Lateefi Sans\", \"Noto Naskh Arabic Variable\", ui-sans-serif, system-ui, sans-serif",
+      "reviewStatus": "needs-native-review"
+    }
+  ]
+}

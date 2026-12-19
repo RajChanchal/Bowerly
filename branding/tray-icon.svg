@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 3.5 58 58">
+  <!-- Menu-bar (tray) glyph for macOS: the logo's bird as one solid shape. macOS uses it as a
+       "template" image and tints it for light and dark menu bars, so only its shape matters.
+       Keep it black on transparent. `npm run icons` renders it to src-tauri/icons/tray/. -->
+  <defs>
+    <mask id="cut">
+      <rect x="0" y="0" width="64" height="64" fill="#fff"/>
+      <circle cx="46.4" cy="18.4" r="2.3" fill="#000"/>
+      <path d="M27 34 C29 29 35 27 41 30 C37 33 34 39 29 43 C26.5 41.5 26 37 27 34 Z" fill="none" stroke="#000" stroke-width="2.2"/>
+      <circle cx="58.5" cy="21" r="5.2" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#cut)" fill="#000">
+    <path d="M8 51 H56" stroke="#000" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M23 41 L9 50 L15 50 L27 44 Z"/>
+    <path d="M21 38 C21 28 29 21 38 21 C46 21 50 27 50 33 C50 41 43 47 34 47 L27 47 C23.5 47 21 43.5 21 38 Z"/>
+    <circle cx="44" cy="20" r="8"/>
+    <path d="M51 17.5 L57.5 20.5 L51 23 Z"/>
+    <path d="M32 47 V51 M38 46 V51" stroke="#000" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  </g>
+  <circle cx="58.5" cy="21" r="3.6" fill="#000"/>
+</svg>

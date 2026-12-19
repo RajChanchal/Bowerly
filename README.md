@@ -37,6 +37,24 @@ Bowerly is a desktop app that sorts a messy folder (Downloads, Desktop, a phone 
 
 Bowerly is free and open source under the [MIT license](LICENSE). It is developed by **Ubaid Thaheem**.
 
+### Download
+
+Get the latest installers from **[Releases](https://github.com/ubedthaheem/bowerly/releases/latest)**:
+
+| Platform | File |
+|---|---|
+| macOS, Apple Silicon (M1 and later) | `Bowerly_<version>_aarch64.dmg` |
+| macOS, Intel | `Bowerly_<version>_x64.dmg` |
+| Windows 10/11 (64-bit) | `Bowerly_<version>_x64-setup.exe` (or the `.msi`) |
+
+macOS 13 or later is required. The first launch downloads an AI model (about 1.9 GB for the default), after which Bowerly works fully offline.
+
+> **The installers are not code-signed yet**, so your system will warn you the first time:
+> - **macOS:** open Bowerly once, close the warning, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+> - **Windows:** when SmartScreen says "Windows protected your PC", click **More info → Run anyway**.
+>
+> Each release lists SHA-256 checksums (`SHA256SUMS-*.txt`) so you can check your download.
+
 ### Screenshots
 
 **English**
@@ -63,6 +81,7 @@ Bowerly is free and open source under the [MIT license](LICENSE). It is develope
 
 ## Contents
 
+- [Download](#download)
 - [How it works](#how-it-works)
 - [Tech stack](#tech-stack)
 - [Requirements](#requirements)

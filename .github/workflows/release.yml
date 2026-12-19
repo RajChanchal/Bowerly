@@ -129,6 +129,10 @@ jobs:
         uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # MSVC reads extra options from CL. /FS serialises writes to shared .pdb
+          # files: without it, llama.cpp's vulkan-shaders-gen sub-build fails with
+          # C1041 on parallel MSBuild. Unused on macOS.
+          CL: ${{ runner.os == 'Windows' && '/FS' || '' }}
         with:
           # Empty on manual runs: build only, no release.
           tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}

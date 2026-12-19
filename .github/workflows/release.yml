@@ -1,4 +1,4 @@
-# Builds the installers (docs/PACKAGING.md §7).
+# Builds the installers.
 #
 # - Pushing a tag such as v0.1.0 runs the CI checks, builds macOS (Apple Silicon
 #   and Intel) and Windows installers, and attaches them to a DRAFT GitHub
@@ -7,7 +7,7 @@
 #   installers are attached to the run as workflow artifacts.
 #
 # Signing is optional. Without the secrets below the builds are unsigned, which
-# is fine for testing (PACKAGING.md §2). macOS secrets (Settings → Secrets and
+# is fine for testing. macOS secrets (Settings → Secrets and
 # variables → Actions):
 #   APPLE_CERTIFICATE            base64 of the Developer ID Application .p12
 #   APPLE_CERTIFICATE_PASSWORD   password of that .p12
@@ -16,7 +16,7 @@
 #   APPLE_API_KEY                API key ID                        │ all three or
 #   APPLE_API_KEY_P8             contents of AuthKey_<id>.p8       ┘ none
 # Windows signing needs a cloud HSM or Azure Artifact Signing and a signCommand
-# in src-tauri/tauri.windows.conf.json (PACKAGING.md §5.2).
+# in src-tauri/tauri.windows.conf.json.
 name: Release
 
 on:
@@ -135,7 +135,7 @@ jobs:
           releaseName: Bowerly ${{ github.ref_name }}
           releaseBody: |
             See [CHANGELOG.md](https://github.com/ubedthaheem/bowerly/blob/main/CHANGELOG.md) for what's new.
-            SHA-256 checksums are in the `SHA256SUMS-*.txt` files. Go through the release checklist (docs/PACKAGING.md §8) before publishing.
+            SHA-256 checksums are in the `SHA256SUMS-*.txt` files.
           releaseDraft: true
           prerelease: false
           uploadWorkflowArtifacts: true

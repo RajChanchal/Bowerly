@@ -33,8 +33,6 @@ npm run tauri dev
 
 The first build compiles llama.cpp and takes several minutes. To try sorting without downloading a model, choose **Sort by file type** on the Sort page.
 
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the pieces fit together.
-
 ## Making a change
 
 1. Fork the repository and create a branch from `main` (for example `fix/undo-missing-file`).

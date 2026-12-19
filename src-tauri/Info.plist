@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Merged by Tauri into Bowerly.app's Info.plist. These texts appear in macOS's own
-     prompt the first time Bowerly opens a protected folder (docs/PACKAGING.md §4.4). -->
+     prompt the first time Bowerly opens a protected folder. -->
 <plist version="1.0">
 <dict>
   <key>NSDesktopFolderUsageDescription</key>

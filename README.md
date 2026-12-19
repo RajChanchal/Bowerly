@@ -105,7 +105,7 @@ macOS 13 or later is required. The first launch downloads an AI model (about 1.9
 3. **Review:** the user sees the plan, changes any category, and resolves name conflicts (a `-duplicates` folder, or `-01`/`-02` numbering).
 4. **Move:** an intent log in SQLite records each move before it happens, so a crash or power loss is reconciled at the next start. History powers Undo and the Showcase.
 
-The AI runs in-process through [llama.cpp](https://github.com/ggml-org/llama.cpp) (`llama-cpp-2` crate): Metal on macOS, Vulkan on Windows, with an automatic CPU fallback. There is no local server and no open port. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design.
+The AI runs in-process through [llama.cpp](https://github.com/ggml-org/llama.cpp) (`llama-cpp-2` crate): Metal on macOS, Vulkan on Windows, with an automatic CPU fallback. There is no local server and no open port.
 
 ## Tech stack
 
@@ -177,7 +177,6 @@ bowerly/
 ├─ .github/             ← CI and release workflows, issue and pull-request templates
 ├─ branding/            ← everything brand-specific (see "Name, logo and bundle ID")
 ├─ content/<lang>/      ← long-form pages per language: help.md, privacy.md
-├─ docs/                ← ARCHITECTURE.md, PACKAGING.md
 ├─ public/              ← static assets copied as-is
 ├─ scripts/             ← i18n-check.mjs, gen-licenses.mjs
 ├─ src/                 ← React app
@@ -222,7 +221,7 @@ Run from the repository root unless noted.
 | `npm run i18n:check -- --strict` | Missing/unused translation keys for every language |
 | `npm run licenses` | Regenerate `src/generated/third-party.json` |
 | `npm run icons` | Regenerate app icons from `branding/icon-source.svg` and the macOS tray icon from `branding/tray-icon.svg` |
-| `npm run tauri build` | Production build and installers (see [docs/PACKAGING.md](docs/PACKAGING.md)) |
+| `npm run tauri build` | Production build and installers for the current OS |
 | `cargo fmt --check` *(in `src-tauri/`)* | Rust formatting |
 | `cargo clippy --all-targets -- -D warnings` *(in `src-tauri/`)* | Rust lints |
 | `cargo test` *(in `src-tauri/`)* | Rust unit and integration tests |
@@ -340,13 +339,7 @@ After changing `icon-source.svg` or `tray-icon.svg`, run `npm run icons` to rege
 
 ## Packaging and releases
 
-See **[docs/PACKAGING.md](docs/PACKAGING.md)** for:
-- building the macOS `.dmg` and Windows `.exe`/`.msi`
-- code signing and notarization
-- CI
-- what is still needed before a public release
-
-In short: `npm run tauri build` on each OS produces unsigned installers in `src-tauri/target/release/bundle/`.
+`npm run tauri build` on each OS produces unsigned installers in `src-tauri/target/release/bundle/`: a `.dmg` on macOS, and an `.exe` (NSIS) and `.msi` on Windows. Each platform must be built on that platform, because llama.cpp is compiled with Metal on macOS and Vulkan on Windows. Add `-- --bundles dmg` or `-- --bundles nsis,msi` to build only some installer types.
 
 **CI.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the UI checks and the Rust checks (on macOS) for every pull request and every push to `main`. [`.github/workflows/release.yml`](.github/workflows/release.yml) builds the macOS (Apple Silicon and Intel) and Windows installers when a `v*` tag is pushed, and attaches them to a draft GitHub release.
 

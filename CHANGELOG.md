@@ -52,6 +52,6 @@ The first public release.
 ### Known gaps
 
 - The Sindhi translation is a machine-assisted draft that still needs review by a native speaker.
-- Windows builds have not yet been tested on clean machines (see `docs/PACKAGING.md` §5.4).
+- Windows builds have not yet been tested on clean machines.
 
 [0.1.0]: https://github.com/ubedthaheem/bowerly/releases/tag/v0.1.0

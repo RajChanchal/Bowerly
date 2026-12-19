@@ -1,6 +1,32 @@
+<div align="center">
+
+<img src="branding/logo.svg" alt="Bowerly logo" width="128" height="128">
+
 # Bowerly
 
 **Collect, arrange, display, just like a bowerbird.**
+
+<sub>Sort it. Show it. Offline.</sub>
+
+<br>
+
+[![CI](https://github.com/ubedthaheem/bowerly/actions/workflows/ci.yml/badge.svg)](https://github.com/ubedthaheem/bowerly/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/ubedthaheem/bowerly?include_prereleases&sort=semver&label=release)](https://github.com/ubedthaheem/bowerly/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows-lightgrey)](#requirements)
+
+[![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Rust](https://img.shields.io/badge/Rust-1.92%2B-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![llama.cpp](https://img.shields.io/badge/AI-llama.cpp%20%28local%29-8A2BE2)](https://github.com/ggml-org/llama.cpp)
+[![Offline](https://img.shields.io/badge/network-offline%20by%20design-2ea44f)](#privacy-and-security-model)
+[![Languages](https://img.shields.io/badge/i18n-English%20%7C%20%D8%B3%D9%86%DA%8C%D9%8A-orange)](#translations)
+
+[Getting started](#getting-started) · [How it works](#how-it-works) · [Translations](TRANSLATING.md) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/ubedthaheem/bowerly/issues)
+
+</div>
+
+---
 
 Bowerly is a desktop app that sorts a messy folder (Downloads, Desktop, a phone dump) into tidy category folders using an AI model that runs **entirely on your computer**. Then it lets you browse the result and drag files straight into other apps.
 

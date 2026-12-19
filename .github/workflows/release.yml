@@ -88,22 +88,14 @@ jobs:
           cache: true
           stripdown: true
 
-      # Build llama.cpp with Ninja instead of the Visual Studio generator. Under
-      # Visual Studio 2026, MSBuild runs llama.cpp's vulkan-shaders-gen sub-build
-      # twice at once and it fails with C1041. llama-cpp-sys reads CMAKE_GENERATOR.
-      - name: MSVC environment (Windows)
-        if: runner.os == 'Windows'
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: x64
-
-      - name: Ninja (Windows)
+      # Windows paths are limited to 260 characters, and llama.cpp's
+      # vulkan-shaders-gen sub-build nests deep inside the target folder: under
+      # D:\a\Bowerly\Bowerly\src-tauri\target its compiler test reaches 271 and fails
+      # with C1041 ("cannot open program database"). A short target folder fixes it.
+      - name: Short target folder (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
-        run: |
-          if (-not (Get-Command ninja -ErrorAction SilentlyContinue)) { choco install ninja -y --no-progress }
-          ninja --version
-          "CMAKE_GENERATOR=Ninja" >> $env:GITHUB_ENV
+        run: '"CARGO_TARGET_DIR=C:\t" >> $env:GITHUB_ENV'
 
       - run: npm ci
 

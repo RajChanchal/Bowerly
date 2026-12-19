@@ -19,8 +19,9 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const outFile = join(root, "src/generated/third-party.json");
 const PLATFORMS = ["aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-pc-windows-msvc"];
 
@@ -75,7 +76,7 @@ function rustPackages() {
 }
 
 function jsPackages() {
-  const all = JSON.parse(execFileSync("npm", ["query", ".prod"], { cwd: root, maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }));
+  const all = JSON.parse(execFileSync("npm", ["query", ".prod"], { cwd: root, shell: process.platform === "win32", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }));
   const own = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).name;
   const unique = new Map();
   for (const p of all) {

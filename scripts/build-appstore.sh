@@ -64,6 +64,9 @@ APP=src-tauri/target/universal-apple-darwin/release/bundle/macos/Bowerly.app
 OUT=src-tauri/target/universal-apple-darwin/release/bundle/appstore
 mkdir -p "$OUT"
 cp "$PROFILE" "$APP/Contents/embedded.provisionprofile"
+# App Store Connect rejects files with com.apple.quarantine (ITMS-91109), which
+# downloaded files such as the icons can carry. Clear all extended attributes.
+xattr -cr "$APP"
 
 # Entitlements with this team's identifiers.
 ENT="$OUT/entitlements.plist"

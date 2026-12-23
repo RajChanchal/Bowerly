@@ -1,6 +1,7 @@
 //! Bowerly core. All file-system, database and AI work lives here; the React
 //! frontend only renders state and sends intents through `commands`.
 
+pub mod access;
 pub mod classify;
 pub mod commands;
 pub mod core;
@@ -47,6 +48,8 @@ pub fn run() {
             let store = settings::SettingsStore::load(&data_dir);
             logging::set_log_paths(store.get().log_file_paths);
             app.manage(store);
+            // App Store build: reopen the folders the user gave access to before.
+            app.manage(access::Access::load(&data_dir));
             let paths = paths::AppPaths::new(data_dir.clone())?;
             app.manage(Arc::new(download::DownloadManager::new(
                 paths.models_dir.clone(),

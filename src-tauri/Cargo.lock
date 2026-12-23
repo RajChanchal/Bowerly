@@ -458,6 +458,8 @@ dependencies = [
  "llama-cpp-2",
  "log",
  "lopdf",
+ "objc2",
+ "objc2-foundation",
  "reqwest",
  "rusqlite",
  "serde",

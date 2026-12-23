@@ -1,0 +1,12 @@
+Bowerly sorts the files in a folder the user picks into category folders, using an AI model that runs on the Mac (llama.cpp). No account or sign-in is needed.
+
+To try it:
+1. On first launch, pick a language and continue through Welcome and Your device.
+2. On the AI model step, keep the recommended model (Qwen3-VL 2B, about 1.9 GB) and click Download. It downloads once from huggingface.co; after that the app works offline.
+3. On the Sort page, choose a folder (for example a few files copied into a new folder in Downloads). Choose "Sort by file type" for a quick sort without AI, or keep AI sorting on.
+4. Review the plan, click Move, then open History and click Undo to put the files back.
+5. Showcase lists sorted files; files can be dragged into other apps.
+
+Network use: only the model and the optional face-detection pack are downloaded, from huggingface.co, when the user clicks Download. Files are never uploaded.
+
+The downloaded model is data (weights), not executable code.

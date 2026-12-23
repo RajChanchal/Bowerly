@@ -34,9 +34,11 @@ pub async fn start_analysis(
     if fs_lock.is_held() {
         return Err(AppError::coded("busy", "files are being moved or restored"));
     }
-    let home = app.path().home_dir().ok();
+    let home = crate::access::real_home();
     let root = scan::guard_root(&PathBuf::from(&folder), home.as_deref(), &paths.data_dir)
         .map_err(|e| AppError::coded(e.code(), e.to_string()))?;
+    // App Store build: keep access to the folder for History's undo after a relaunch.
+    app.state::<crate::access::Access>().remember(&root);
     let s = settings.get();
     let model_id = match (use_ai, s.active_model_id.clone()) {
         (true, None) => return Err(AppError::coded("noModel", "no AI model is set up")),

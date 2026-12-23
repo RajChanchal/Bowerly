@@ -11,7 +11,7 @@ use serde::Serialize;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use tauri::{AppHandle, Emitter, State};
+use tauri::{AppHandle, Emitter, Manager, State};
 
 pub const DOWNLOAD_EVENT: &str = "model-download";
 
@@ -99,6 +99,11 @@ pub async fn link_model_files(
         return Err(crate::error::AppError::Invalid("pick 1 to 16 files".into()));
     }
     let picked: Vec<PathBuf> = files.into_iter().map(PathBuf::from).collect();
+    // App Store build: a model used in place still loads after a relaunch.
+    let access = app.state::<crate::access::Access>();
+    for p in &picked {
+        access.remember(p);
+    }
     let root = paths.models_dir.clone();
     let catalog = Catalog::bundled();
     // A model downloading right now keeps its download.

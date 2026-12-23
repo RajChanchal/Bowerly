@@ -287,7 +287,7 @@ pub async fn start_face_index(
     }
     let db = db_of(&db)?;
     let models_root = paths.models_dir.clone();
-    let home = app.path().home_dir().ok();
+    let home = crate::access::real_home();
     let data = paths.data_dir.clone();
     let listing = tauri::async_runtime::spawn_blocking(move || {
         browse::list_folder(

@@ -1,0 +1,11 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "$comment": "Mac App Store build: merged over tauri.conf.json by scripts/build-appstore.sh. Adds the App Sandbox; the GitHub DMG and Windows builds don't use this file. bundleVersion is set by the script (CFBundleVersion must grow with every upload).",
+  "bundle": {
+    "macOS": {
+      "entitlements": "entitlements.appstore.plist",
+      "hardenedRuntime": false,
+      "infoPlist": "Info.appstore.plist"
+    }
+  }
+}

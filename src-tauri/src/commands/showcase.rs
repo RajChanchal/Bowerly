@@ -106,7 +106,7 @@ pub async fn showcase_list(
     folder: String,
     include_subfolders: bool,
 ) -> AppResult<Listing> {
-    let home = app.path().home_dir().ok();
+    let home = crate::access::real_home();
     let data = paths.data_dir.clone();
     let listing = blocking(move || {
         browse::list_folder(
@@ -119,6 +119,9 @@ pub async fn showcase_list(
     })
     .await?;
     state.allow(Path::new(&listing.root));
+    // App Store build: Recent and Pinned still work after a relaunch.
+    app.state::<crate::access::Access>()
+        .remember(Path::new(&listing.root));
     if let Ok(db) = db_of(&db) {
         let root = listing.root.clone();
         let _ = blocking(move || Ok(db.touch_folder(&root)?)).await;
@@ -476,12 +479,14 @@ pub async fn showcase_transfer(
     if files.is_empty() {
         return Err(AppError::coded("nothingToMove", "no files are selected"));
     }
-    let home = app.path().home_dir().ok();
+    let home = crate::access::real_home();
     let dest = match scan::guard_root(Path::new(&destination), home.as_deref(), &paths.data_dir) {
         Ok(p) => p,
         Err(scan::RootRefusal::HomeFolder) => std::fs::canonicalize(&destination)?,
         Err(e) => return Err(AppError::coded(e.code(), e.to_string())),
     };
+    // App Store build: moved files can still be restored after a relaunch.
+    app.state::<crate::access::Access>().remember(&dest);
     let picked = files
         .iter()
         .enumerate()

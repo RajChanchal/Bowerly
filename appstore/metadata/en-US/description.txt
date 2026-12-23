@@ -1,0 +1,32 @@
+Bowerly sorts a messy folder (Downloads, Desktop, a phone dump) into tidy category folders, using an AI model that runs entirely on your Mac. Then it lets you browse the result and drag files straight into other apps.
+
+OFFLINE BY DESIGN
+• The AI runs on your Mac. Your files are never uploaded anywhere.
+• No account, no sign-in, no tracking, no ads.
+• The only time Bowerly uses the internet is to download the AI model, and only when you click Download.
+
+YOU STAY IN CONTROL
+• Every sort is a dry run first: you see where each file will go and can change any category before anything moves.
+• Nothing is ever overwritten. Name clashes go to a duplicates folder or get a number.
+• Every move is recorded, and any sort can be undone from History.
+• Files that look like they hold passwords or keys never reach the AI. Privacy mode stops Bowerly from reading file contents at all.
+
+SMART SORTING
+• Photos and screenshots are looked at by a vision AI model.
+• PDFs and Office documents are sorted by a short excerpt of their text.
+• Videos, archives and everything else are sorted by type, with no AI needed.
+• Make your own categories, rename and reorder them, and keep several sets of categories for different folders.
+• No model yet? Choose "Sort by file type" and sort right away.
+
+SHOWCASE
+• Browse sorted photos and files as a grid of thumbnails.
+• Pin the folders you use most.
+• Drag files into Mail, Messages, chat apps or Finder, or copy them to the clipboard.
+• Optionally find the people in your photos, all on your Mac.
+
+LANGUAGES
+English and Sindhi (right to left), with more on the way.
+
+Bowerly is free and open source (MIT license).
+
+Notes: the first launch downloads an AI model (about 1.9 GB for the default model). After that Bowerly works fully offline. Apple silicon Macs run the AI on the GPU; Intel Macs run it on the CPU, which is slower.

@@ -343,6 +343,8 @@ After changing `icon-source.svg` or `tray-icon.svg`, run `npm run icons` to rege
 
 **CI.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the UI checks and the Rust checks (on macOS) for every pull request and every push to `main`. [`.github/workflows/release.yml`](.github/workflows/release.yml) builds the macOS (Apple Silicon and Intel) and Windows installers when a `v*` tag is pushed, and attaches them to a draft GitHub release.
 
+**Mac App Store.** [`scripts/build-appstore.sh`](scripts/build-appstore.sh) builds a universal (Apple Silicon + Intel) app with the App Sandbox ([`src-tauri/tauri.appstore.conf.json`](src-tauri/tauri.appstore.conf.json), [`src-tauri/entitlements.appstore.plist`](src-tauri/entitlements.appstore.plist)), signs it, packages it as a `.pkg` and, with `UPLOAD=1`, uploads it to App Store Connect. Read the script's header for the certificates, profile and variables it needs. In the sandbox, folders the user picks stay usable between launches through security-scoped bookmarks ([`src-tauri/src/access.rs`](src-tauri/src/access.rs)); outside it that code does nothing, so the DMG works as before. The sandboxed app keeps its data in `~/Library/Containers/io.github.ubedthaheem.bowerly/`, so it doesn't share history or models with the DMG build. Store texts and review notes are in [`appstore/metadata/`](appstore/metadata), screenshots in [`appstore/screenshots/`](appstore/screenshots) (made by `python3 scripts/appstore-screenshots.py`).
+
 ## Troubleshooting development
 
 | Symptom | Fix |

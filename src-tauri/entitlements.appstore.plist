@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Mac App Store build only (tauri.appstore.conf.json). The GitHub DMG is not sandboxed.
+     scripts/build-appstore.sh adds com.apple.application-identifier and
+     com.apple.developer.team-identifier for the signing team before it signs. -->
+<plist version="1.0">
+<dict>
+  <!-- Required for the Mac App Store. -->
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+  <!-- Folders and files the user picks in an open or save panel, or drops on the window. -->
+  <key>com.apple.security.files.user-selected.read-write</key>
+  <true/>
+  <!-- Keep that access between launches (src/access.rs). -->
+  <key>com.apple.security.files.bookmarks.app-scope</key>
+  <true/>
+  <!-- The model and face-pack downloads, which the user starts. -->
+  <key>com.apple.security.network.client</key>
+  <true/>
+</dict>
+</plist>

@@ -1,1 +1,1 @@
-file organizer,sort files,downloads,declutter,offline AI,folders,tidy,photos,documents,undo
+organizer,declutter,cleanup,downloads,desktop,tidy,folders,photos,screenshots,documents,undo,private

@@ -20,6 +20,38 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  # The Rust checks run on macOS, which costs about ten times a Linux runner once
+  # the repo is private. Skip them when nothing they read changed.
+  changes:
+    name: Which checks to run
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rust: ${{ steps.diff.outputs.rust }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Files the Rust build and tests read: src-tauri, the English UI text
+          # (built into the app menus) and package.json (checked by tests/offline.rs).
+          rust_paths='^(src-tauri/|src/locales/|package\.json$|\.github/workflows/ci\.yml$)'
+          # A release (workflow_call), a manual run, a new branch or a base we
+          # can't find: run everything.
+          if [[ "$EVENT" != pull_request && "$EVENT" != push ]] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            rust=true
+          elif git diff --name-only "$BASE" HEAD | grep -qE "$rust_paths"; then
+            rust=true
+          else
+            rust=false
+          fi
+          echo "rust=$rust" >> "$GITHUB_OUTPUT"
+          echo "Rust checks: $rust"
+
   web:
     name: UI (lint, types, tests, translations)
     runs-on: ubuntu-latest
@@ -42,6 +74,8 @@ jobs:
 
   rust:
     name: Rust (fmt, clippy, tests) on macOS
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
     runs-on: macos-latest
     timeout-minutes: 60
     steps:

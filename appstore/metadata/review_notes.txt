@@ -2,7 +2,7 @@ Bowerly sorts the files in a folder the user picks into category folders, using 
 
 To try it:
 1. On first launch, pick a language and continue through Welcome and Your device.
-2. On the AI model step, keep the recommended model (Qwen3-VL 2B, about 1.9 GB) and click Download. It downloads once from huggingface.co; after that the app works offline.
+2. On the AI model step, keep the recommended model (Qwen3-VL, about 2 to 3.5 GB depending on the Mac's memory) and click Download. It downloads once from huggingface.co; after that the app works offline.
 3. On the Sort page, choose a folder (for example a few files copied into a new folder in Downloads). Choose "Sort by file type" for a quick sort without AI, or keep AI sorting on.
 4. Review the plan, click Move, then open History and click Undo to put the files back.
 5. Showcase lists sorted files; files can be dragged into other apps.

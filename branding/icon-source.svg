@@ -1,13 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- App-icon source (1024², padded squircle). Regenerate icons with `npm run icons`. -->
+  <!-- App-icon source (1024², macOS icon grid: 824² body, room for the shadow). Regenerate icons with `npm run icons`. -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f4f1ff"/>
-      <stop offset="1" stop-color="#dcd5ff"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#f6f3ff"/>
+      <stop offset="1" stop-color="#d3caff"/>
     </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1f1b3a" flood-opacity="0.3"/>
+    </filter>
   </defs>
-  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)"/>
-  <g transform="translate(127 150) scale(11)">
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)" filter="url(#shadow)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#shine)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="183.5" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="3"/>
+  <g transform="translate(158 179) scale(10.12)">
     <path d="M8 51 H56" stroke="#8a6a4f" stroke-width="3.5" stroke-linecap="round" fill="none"/>
     <path d="M23 41 L9 50 L15 50 L27 44 Z" fill="#1f1b3a"/>
     <path d="M21 38 C21 28 29 21 38 21 C46 21 50 27 50 33 C50 41 43 47 34 47 L27 47 C23.5 47 21 43.5 21 38 Z" fill="#1f1b3a"/>

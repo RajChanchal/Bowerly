@@ -45,6 +45,7 @@ There is no update check, crash reporting, advertising or analytics, and fonts a
 The app data folder is (**Settings → Storage → Open folder** opens it):
 
 - **macOS:** `~/Library/Application Support/{{bundleId}}`
+- **macOS, Mac App Store version:** everything, logs included, is inside `~/Library/Containers/{{bundleId}}`
 - **Windows:** `%APPDATA%\{{bundleId}}`
 
 The logs folder is `~/Library/Logs/{{bundleId}}` on macOS and `%LOCALAPPDATA%\{{bundleId}}\logs` on Windows.

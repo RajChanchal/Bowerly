@@ -52,6 +52,7 @@ rustup target add aarch64-apple-darwin x86_64-apple-darwin >/dev/null
 EXTRA_CONF=$(mktemp -t appstore).json
 node -e "
 const c=require('./src-tauri/tauri.appstore.conf.json');
+delete c['\$comment']; // Tauri's schema allows no extra keys.
 c.bundle.macOS.bundleVersion='$BUILD_NUMBER';
 c.bundle.macOS.entitlements='$(pwd)/src-tauri/entitlements.appstore.plist';
 c.bundle.macOS.infoPlist='$(pwd)/src-tauri/Info.appstore.plist';
@@ -63,6 +64,9 @@ APP=src-tauri/target/universal-apple-darwin/release/bundle/macos/Bowerly.app
 OUT=src-tauri/target/universal-apple-darwin/release/bundle/appstore
 mkdir -p "$OUT"
 cp "$PROFILE" "$APP/Contents/embedded.provisionprofile"
+# App Store Connect rejects files with com.apple.quarantine (ITMS-91109), which
+# downloaded files such as the icons can carry. Clear all extended attributes.
+xattr -cr "$APP"
 
 # Entitlements with this team's identifiers.
 ENT="$OUT/entitlements.plist"
@@ -73,8 +77,10 @@ cp src-tauri/entitlements.appstore.plist "$ENT"
 # Sign nested code first (inside out), then the app.
 find "$APP/Contents" -type f \( -name "*.dylib" -o -name "*.so" \) -print0 |
   xargs -0 -I{} codesign --force --sign "$APP_IDENTITY" --timestamp=none {}
-find "$APP/Contents/Frameworks" -maxdepth 1 -name "*.framework" -print0 2>/dev/null |
-  xargs -0 -I{} codesign --force --sign "$APP_IDENTITY" --timestamp=none {}
+if [ -d "$APP/Contents/Frameworks" ]; then
+  find "$APP/Contents/Frameworks" -maxdepth 1 -name "*.framework" -print0 |
+    xargs -0 -I{} codesign --force --sign "$APP_IDENTITY" --timestamp=none {}
+fi
 codesign --force --sign "$APP_IDENTITY" --entitlements "$ENT" --timestamp=none "$APP"
 codesign --verify --deep --strict --verbose=2 "$APP"
 
